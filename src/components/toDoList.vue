@@ -101,7 +101,7 @@ watch(todos, (value) => localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
           @blur="saveEdit(t)"
         />
 
-        <span v-else @dblclick="startEdit(t)">{{ t.text }}</span>
+        <span v-else :title="t.text" @dblclick="startEdit(t)">{{ t.text }}</span>
         <button type="button" @click="removeTodo(t.id)">X</button>
       </li>
     </ul>
@@ -119,6 +119,8 @@ watch(todos, (value) => localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
 .todo-list li.done span {
   text-decoration: line-through;
   color: var(--muted);
+  flex: 1;
+  min-width: 0;
 }
 
 .filter button {
@@ -134,11 +136,90 @@ watch(todos, (value) => localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
   border-color: var(--primary);
   color: burlywood;
 }
-.todo-list li .edit-input {
-  padding: 4px 8px;
-  font: inherit;
-  border: 1px solid var(--primary);
+
+h1 {
+  text-align: center;
+}
+
+main {
+  width: 300px;
+  padding: 20px;
+  border: 5px solid black;
+  margin: 0 auto;
+  background: lightyellow;
+}
+
+form {
+  background-color: aquamarine;
+  border: 5px solid tomato;
+  padding: 20px;
+}
+
+.filter {
+  margin: 10px auto;
+  display: flex;
+  background-color: cadetblue;
+}
+
+.todo-list {
+  background-color: #e5e7eb;
+  height: 240px; /*co dinh chieu cao */
+  overflow-y: auto; /*them thanh cuon khi bi tran */
+  list-style: none;
+  padding: 10px 8px;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 5px;
+  background-color: thistle;
+  border: 1px solid #cbd5e1;
   border-radius: 6px;
-  outline: none;
+}
+
+.todo-list li:hover {
+  background-color: #f8fafc; /* Đổi nền nhẹ khi rê chuột */
+  border-color: #94a3b8; /* Viền đậm hơn một chút */
+}
+
+.todo-list li span,
+.todo-list li .edit-input {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.todo-list li span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap; /* Không cho chữ xuống dòng */
+  overflow: hidden; /* Ẩn phần chữ tràn ra ngoài */
+  text-overflow: ellipsis; /* Hiển thị dấu ... ở cuối */
+}
+
+.todo-list li button {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between; /* Đẩy chữ sang trái, nút sang phải */
+  align-items: center; /* Căn thẳng hàng theo chiều dọc */
+  gap: 8px;
+}
+
+.todo-footer span {
+  border: 1px solid #000;
+  text-align: center;
+  width: 120px;
+  background-color: burlywood;
+}
+
+input:focus {
+  outline: 2px solid dodgerblue;
+  background: #eef6ff;
 }
 </style>
